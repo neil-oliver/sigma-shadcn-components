@@ -579,6 +579,44 @@ const accordionSchema: ComponentSchemaEntry = {
   },
 };
 
+const tabsSchema: ComponentSchemaEntry = {
+  jsonSchema: {
+    type: 'object',
+    properties: {
+      defaultValue: { type: 'string', title: 'Default Tab', default: 'account' },
+      tabs: {
+        type: 'array',
+        title: 'Tabs',
+        items: {
+          type: 'object',
+          properties: {
+            value: { type: 'string', title: 'Value' },
+            label: { type: 'string', title: 'Label' },
+            content: { type: 'string', title: 'Content' },
+          },
+          required: ['value', 'label', 'content'],
+        },
+        default: [
+          { value: 'account', label: 'Account', content: 'Make changes to your account here.' },
+          { value: 'password', label: 'Password', content: 'Change your password here.' },
+          { value: 'settings', label: 'Settings', content: 'Manage your settings here.' },
+        ],
+      },
+    },
+  },
+  uiSchema: {
+    'ui:order': ['defaultValue', 'tabs'],
+  },
+  defaults: {
+    defaultValue: 'account',
+    tabs: [
+      { value: 'account', label: 'Account', content: 'Make changes to your account here.' },
+      { value: 'password', label: 'Password', content: 'Change your password here.' },
+      { value: 'settings', label: 'Settings', content: 'Manage your settings here.' },
+    ],
+  },
+};
+
 export const schemaRegistry: Record<ComponentType, ComponentSchemaEntry> = {
   button: buttonSchema,
   input: inputSchema,
@@ -598,6 +636,7 @@ export const schemaRegistry: Record<ComponentType, ComponentSchemaEntry> = {
   calendar: calendarSchema,
   pagination: paginationSchema,
   accordion: accordionSchema,
+  tabs: tabsSchema,
 };
 
 export function getSchemaForType(type: ComponentType): ComponentSchemaEntry {

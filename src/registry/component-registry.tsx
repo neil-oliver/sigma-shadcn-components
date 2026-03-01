@@ -26,6 +26,7 @@ const lazyRegistry: Record<
   calendar: React.lazy(() => import('./wrappers/CalendarWrapper')),
   pagination: React.lazy(() => import('./wrappers/PaginationWrapper')),
   accordion: React.lazy(() => import('./wrappers/AccordionWrapper')),
+  tabs: React.lazy(() => import('./wrappers/TabsWrapper')),
 };
 
 export function renderComponent(

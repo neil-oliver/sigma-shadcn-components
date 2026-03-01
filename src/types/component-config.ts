@@ -17,6 +17,7 @@ export const COMPONENT_TYPES = [
   'calendar',
   'pagination',
   'accordion',
+  'tabs',
 ] as const;
 
 export type ComponentType = typeof COMPONENT_TYPES[number];
@@ -24,7 +25,7 @@ export type ComponentType = typeof COMPONENT_TYPES[number];
 export const DATA_BOUND_TYPES: ComponentType[] = ['select', 'radiogroup', 'togglegroup', 'badge'];
 export const INTERACTIVE_TYPES: ComponentType[] = [
   'select', 'radiogroup', 'checkbox', 'switch', 'slider',
-  'input', 'textarea', 'toggle', 'togglegroup', 'progress', 'pagination',
+  'input', 'textarea', 'toggle', 'togglegroup', 'progress', 'pagination', 'tabs',
 ];
 export const ACTION_TYPES: ComponentType[] = ['button'];
 
@@ -58,6 +59,7 @@ export const VARIABLE_ALLOWED_TYPES: Partial<Record<ComponentType, ControlType[]
   textarea:    ['text'],
   // togglegroup can be single- or multi-select depending on its props
   togglegroup: ['text', 'text-list'],
+  tabs:        ['text'],
 };
 
 export interface ComponentStyle {
